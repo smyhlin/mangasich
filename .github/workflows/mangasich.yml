@@ -1,0 +1,105 @@
+name: Збірка МанґаСіч
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'UPSTREAM.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mangasich-main
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '25'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Підготувати Android SDK
+        shell: bash
+        run: |
+          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
+      - name: Зібрати й підписати українські модулі
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${SIGNING_KEY:?Missing SIGNING_KEY}" "${ALIAS:?Missing ALIAS}" "${KEY_STORE_PASSWORD:?Missing KEY_STORE_PASSWORD}" "${KEY_PASSWORD:?Missing KEY_PASSWORD}"
+          trap 'rm -f signingkey.jks' EXIT
+          printf '%s' "$SIGNING_KEY" | base64 --decode > signingkey.jks
+          unset SIGNING_KEY
+          tasks=()
+          for module in src/uk/*; do
+            if test -f "$module/build.gradle.kts"; then
+              tasks+=(":${module//\//:}:assembleRelease")
+            fi
+          done
+          (("${#tasks[@]}" > 0))
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx3g "${tasks[@]}"
+      - name: Зібрати й перевірити індекс
+        shell: bash
+        env:
+          MANGASICH_SIGNER: ${{ vars.MANGASICH_SIGNER }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/mangasich-python"
+          "$RUNNER_TEMP/mangasich-python/bin/pip" install --disable-pip-version-check 'protobuf==7.35.1'
+          "$RUNNER_TEMP/mangasich-python/bin/python" .github/scripts/make-mangasich-feed.py \
+            --repo "$GITHUB_REPOSITORY" --signer "$MANGASICH_SIGNER" \
+            --apksigner "$ANDROID_HOME/build-tools/37.0.0/apksigner" --out "$RUNNER_TEMP/mangasich-feed"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mangasich-feed
+          path: ${{ runner.temp }}/mangasich-feed/
+          if-no-files-found: error
+          retention-days: 14
+  publish:
+    if: github.event.repository.private == false && github.repository == 'smyhlin/mangasich'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mangasich-feed
+          path: feed
+      - name: Опублікувати в гілці repo
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s feed/index.pb
+          work="$(mktemp -d)"
+          git -C "$work" init -b repo
+          git -C "$work" remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          if git -C "$work" ls-remote --exit-code --heads origin refs/heads/repo; then
+            git -C "$work" fetch --depth=1 origin refs/heads/repo
+            git -C "$work" reset --hard FETCH_HEAD
+            git -C "$work" rm -rf --ignore-unmatch -- .
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+          fi
+          cp -a feed/. "$work/"
+          git -C "$work" add -A
+          if git -C "$work" diff --cached --quiet; then exit 0; fi
+          git -C "$work" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Оновити МанґаСіч з ${GITHUB_SHA:0:12}"
+          git -C "$work" push origin HEAD:refs/heads/repo

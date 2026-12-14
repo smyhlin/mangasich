@@ -1,0 +1,22 @@
+import io.github.keiyoushi.gradle.api.ContentWarning
+
+plugins {
+    alias(kei.plugins.extension)
+}
+
+keiyoushi {
+    name = "Mangarama"
+    pkgName = "uk.pureskill"
+    versionCode = 4
+    contentWarning = ContentWarning.SAFE
+    theme = "madara"
+
+    source {
+        lang = "uk"
+        baseUrl = "https://mangarama.com.ua"
+    }
+
+    deeplink {
+        path("/manga/..*")
+    }
+}
