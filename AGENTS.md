@@ -56,3 +56,12 @@ description: what you were asked to do, and that the PR was opened by an AI agen
 with a 🤖 emoji. This is in addition to, not a substitute for, the "This PR is AI-assisted..."
 checklist item in the [Pull Request checklist](CONTRIBUTING.md#pull-request-checklist) - that box
 still needs to be checked by the human who reviewed your changes.
+
+## MangaSich
+
+This is MangaSich (smyhlin/mangasich), a Ukrainian-language extension repository.
+Keep agent guidance in `AGENTS.md` only; do not add `CLAUDE.md` or a second agent
+instruction file. Keep the main `README.md` in English and `README.uk.md` in Ukrainian.
+The GitHub Pages site is built from `docs/`. The signed Ukrainian-only extension
+feed is built by GitHub Actions and published to `repo`; do not edit that branch
+manually. Never commit signing keys, passwords, or GitHub credentials.
