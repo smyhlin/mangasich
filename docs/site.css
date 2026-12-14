@@ -17,3 +17,25 @@ details{margin-top:1.2rem}summary{font-weight:730;cursor:pointer}details p{max-w
 @media(max-width:475px){header{gap:.65rem}nav{gap:.65rem}nav a:nth-child(2){display:none}.brand{font-size:1.08rem}.brand img{width:32px;height:32px}.section-head{align-items:flex-start;flex-direction:column;gap:0}}
 @media(max-width:360px){.cards{grid-template-columns:1fr}nav a:nth-child(3){display:none}}
 @media(prefers-color-scheme:dark){:root{--paper:#111a2e;--card:#182540;--ink:#faf2e1;--muted:#c3cee2;--blue:#a9c8ff;--line:#394b6a;--band:#15213a}}
+
+
+/* A short afterword, separate from the repository controls. */
+.comic-band{border-top:1px solid var(--line);background:var(--paper)}
+.comic-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,6vw,76px);align-items:center}
+.comic-intro>p:not(.eyebrow){max-width:38ch;color:var(--muted)}
+.secret{margin-top:1rem}.secret summary{width:fit-content;color:var(--blue);text-underline-offset:.2em}
+.secret summary:hover{text-decoration:underline}.secret p{font-size:.89rem}
+.comic-panel{--panel-paper:#ffedaa;position:relative;isolation:isolate;border:2px solid #12264b;border-radius:1rem;background:var(--panel-paper);padding:1rem;color:#142546;box-shadow:5px 5px 0 #133b81}
+.comic-panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.22;background-image:radial-gradient(#153b82 1px,transparent 1px);background-size:9px 9px;mask-image:linear-gradient(120deg,#000,transparent 63%)}
+.comic-panel[data-panel="2"]{--panel-paper:#dce8ff}
+.comic-panel[data-panel="3"]{--panel-paper:#e9dbef}
+.comic-caption,.comic-actions{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.comic-caption{font-size:.73rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.dialogue{display:grid;align-content:center;gap:.7rem;padding:1rem .3rem;min-height:9.5rem}
+.bubble{width:fit-content;max-width:90%;margin:0;background:#fffdf6;border:1.5px solid #142546;padding:.55rem .86rem;border-radius:1.15rem 1.15rem 1.15rem .25rem;font:700 clamp(.98rem,2.3vw,1.14rem)/1.38 Georgia,serif}
+.bubble.reply{justify-self:end;border-radius:1.15rem 1.15rem .25rem 1.15rem;background:#153b82;color:#fff5da}
+.comic-actions{border-top:1px solid #14254665;padding-top:.65rem}.comic-actions span{font-size:.78rem;font-weight:620}
+.comic-actions .button{background:#fffdf6;color:#153b82;border-color:#142546;font-size:.86rem}
+.comic-actions .button:hover{background:#fff2cc}
+.comic-actions .button:focus-visible{outline-color:#153b82}
+@media(max-width:740px){.comic-layout{grid-template-columns:1fr}.comic-intro>p:not(.eyebrow){max-width:45ch}}
