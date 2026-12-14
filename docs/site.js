@@ -45,7 +45,12 @@ function render(){
     }
     info.append(title,link);card.append(mark,info);root.append(card);
   }
-  q('#empty').hidden=root.childElementCount!==0;
+  const empty=q('#empty');
+  empty.hidden=root.childElementCount!==0;
+  const secretTerm=['борщ','borshch','borscht'].includes(needle);
+  empty.textContent=secretTerm
+    ? (locale==='uk'?'У каталозі борщу нема. Перевір Том №0.':'No borshch in the catalog. Check Volume No. 0.')
+    : (locale==='uk'?uk.empty:en.empty);
   q('#feed-state').textContent=state==='ready'?(locale==='uk'?rows.length+' українських джерел опубліковано':rows.length+' Ukrainian sources published'):state==='waiting'?(locale==='uk'?'Публічний індекс поки недоступний':'The public feed is not available yet'):(locale==='uk'?uk.checking:en.checking);
 }
 function renderComic(){
