@@ -2,6 +2,8 @@
 
 English · [Українська](README.uk.md)
 
+[Project website](https://smyhlin.github.io/mangasich/)
+
 One Mihon repository for manga, manhwa, and comics in Ukrainian. Each website is a separate extension, so you can install only the sources you want.
 
 ## Add to Mihon
