@@ -1,0 +1,42 @@
+[
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.comixtopia",
+    "apkBytes": 76571,
+    "jarBytes": 167349
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.dgmanga",
+    "apkBytes": 63679,
+    "jarBytes": 142665
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.faust",
+    "apkBytes": 90359,
+    "jarBytes": 209465
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.honeymanga",
+    "apkBytes": 79551,
+    "jarBytes": 178481
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.mangainua",
+    "apkBytes": 68883,
+    "jarBytes": 161073
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.pureskill",
+    "apkBytes": 138330,
+    "jarBytes": 282323
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.uamanga",
+    "apkBytes": 85867,
+    "jarBytes": 183166
+  },
+  {
+    "package": "eu.kanade.tachiyomi.extension.uk.zenko",
+    "apkBytes": 75571,
+    "jarBytes": 171507
+  }
+]

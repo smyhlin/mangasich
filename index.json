@@ -1,0 +1,180 @@
+{
+  "name": "\u041c\u0430\u043d\u0491\u0430\u0421\u0456\u0447",
+  "badgeLabel": "\u0421\u0406\u0427",
+  "signingKey": "0c95b929fd3658aa428f907867ba93d13a7fc0122f7f629290fac8f3579665e3",
+  "contact": {
+    "website": "https://github.com/smyhlin/mangasich"
+  },
+  "extensionList": {
+    "extensions": [
+      {
+        "name": "ComixTopia",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.comixtopia",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.comixtopia-v1.6.3.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.comixtopia.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.comixtopia-v1.6.3.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106003",
+        "versionName": "1.6.3",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "7425856965491574725",
+            "name": "ComixTopia",
+            "language": "uk",
+            "homeUrl": "https://comixtopia.in.ua"
+          }
+        ]
+      },
+      {
+        "name": "DGManga",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.dgmanga",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.dgmanga-v1.6.5.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.dgmanga.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.dgmanga-v1.6.5.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106005",
+        "versionName": "1.6.5",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "8158890639660553015",
+            "name": "DGManga",
+            "language": "uk",
+            "homeUrl": "https://dgmanga.app"
+          }
+        ]
+      },
+      {
+        "name": "Faust",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.faust",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.faust-v1.6.6.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.faust.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.faust-v1.6.6.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106006",
+        "versionName": "1.6.6",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "4199586547771751025",
+            "name": "Faust",
+            "language": "uk",
+            "homeUrl": "https://faust-web.com"
+          }
+        ]
+      },
+      {
+        "name": "HoneyManga",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.honeymanga",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.honeymanga-v1.6.13.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.honeymanga.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.honeymanga-v1.6.13.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106013",
+        "versionName": "1.6.13",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "4712783922379490416",
+            "name": "HoneyManga",
+            "language": "uk",
+            "homeUrl": "https://honey-manga.com.ua"
+          }
+        ]
+      },
+      {
+        "name": "MangaInUa",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.mangainua",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.mangainua-v1.6.15.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.mangainua.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.mangainua-v1.6.15.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106015",
+        "versionName": "1.6.15",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "7444761572611117628",
+            "name": "MANGA/in/UA",
+            "language": "uk",
+            "homeUrl": "https://manga.in.ua"
+          }
+        ]
+      },
+      {
+        "name": "Mangarama",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.pureskill",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.pureskill-v1.6.69.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.pureskill.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.pureskill-v1.6.69.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106069",
+        "versionName": "1.6.69",
+        "contentWarning": "CONTENT_WARNING_SAFE",
+        "sources": [
+          {
+            "id": "2988064575635454860",
+            "name": "Mangarama",
+            "language": "uk",
+            "homeUrl": "https://mangarama.com.ua"
+          }
+        ]
+      },
+      {
+        "name": "UAManga",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.uamanga",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.uamanga-v1.6.2.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.uamanga.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.uamanga-v1.6.2.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106002",
+        "versionName": "1.6.2",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "8262111335053311567",
+            "name": "UAManga",
+            "language": "uk",
+            "homeUrl": "https://uamanga.com"
+          }
+        ]
+      },
+      {
+        "name": "Zenko",
+        "packageName": "eu.kanade.tachiyomi.extension.uk.zenko",
+        "resources": {
+          "apkUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/apk/tachiyomi-uk.zenko-v1.6.10.apk",
+          "iconUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/icon/eu.kanade.tachiyomi.extension.uk.zenko.png",
+          "jarUrl": "https://raw.githubusercontent.com/smyhlin/mangasich/repo/jar/tachiyomi-uk.zenko-v1.6.10.jar"
+        },
+        "extensionLib": "1.6",
+        "versionCode": "106010",
+        "versionName": "1.6.10",
+        "contentWarning": "CONTENT_WARNING_MIXED",
+        "sources": [
+          {
+            "id": "8431849810637608898",
+            "name": "Zenko",
+            "language": "uk",
+            "homeUrl": "https://zenko.online"
+          }
+        ]
+      }
+    ]
+  }
+}
