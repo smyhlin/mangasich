@@ -2,13 +2,13 @@
 
 [English](README.md) · Українська
 
-[Сайт проєкту](https://smyhlin.github.io/mangasich/)
+[Сайт проєкту](https://smyhlin.github.io/mangasich/) · [![Build and publish](https://github.com/smyhlin/mangasich/actions/workflows/mangasich.yml/badge.svg?branch=main)](https://github.com/smyhlin/mangasich/actions/workflows/mangasich.yml)
 
 Один репозиторій Mihon для читання манґи, манхви й коміксів українською. Кожен сайт лишається окремим розширенням.
 
 ## Додати в Mihon
 
-Після першої успішної публікації додай цей URL у налаштуваннях репозиторіїв розширень:
+Додай цей URL у налаштуваннях репозиторіїв розширень Mihon:
 
 ```text
 https://raw.githubusercontent.com/smyhlin/mangasich/repo/index.pb

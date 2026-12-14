@@ -2,13 +2,13 @@
 
 English · [Українська](README.uk.md)
 
-[Project website](https://smyhlin.github.io/mangasich/)
+[Project website](https://smyhlin.github.io/mangasich/) · [![Build and publish](https://github.com/smyhlin/mangasich/actions/workflows/mangasich.yml/badge.svg?branch=main)](https://github.com/smyhlin/mangasich/actions/workflows/mangasich.yml)
 
 One Mihon repository for manga, manhwa, and comics in Ukrainian. Each website is a separate extension, so you can install only the sources you want.
 
 ## Add to Mihon
 
-Once the first feed has been published, add this URL to Mihon’s extension repositories:
+Add this URL to Mihon’s extension repositories:
 
 ```text
 https://raw.githubusercontent.com/smyhlin/mangasich/repo/index.pb
