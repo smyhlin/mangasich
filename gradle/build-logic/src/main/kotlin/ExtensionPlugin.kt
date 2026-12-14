@@ -108,6 +108,7 @@ class ExtensionPlugin : Plugin<Project> {
                         signingConfigs.getByName("debug")
                     }
                     isMinifyEnabled = true
+                    isShrinkResources = true
                     proguardFiles(rootProject.file("common/proguard-rules.pro"))
                     @Suppress("UnstableApiUsage")
                     vcsInfo.include = false

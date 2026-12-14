@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from pathlib import Path
 from urllib.parse import quote
+from zipfile import ZipFile
 
 from google.protobuf import json_format
 
@@ -22,7 +23,7 @@ def single(path, pattern):
     return paths[0]
 
 
-def build(root: Path, out: Path, repo: str, signer: str, apksigner: str):
+def build(root: Path, out: Path, repo: str, signer: str, apksigner: str, aapt2: str):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise ValueError("Bad GitHub repository")
     signer = signer.lower()
@@ -36,7 +37,7 @@ def build(root: Path, out: Path, repo: str, signer: str, apksigner: str):
     base = f"https://raw.githubusercontent.com/{repo}/repo"
     catalog = index_pb2.Index(name="МанґаСіч", badgeLabel="СІЧ", signingKey=signer)
     catalog.contact.website = f"https://github.com/{repo}"
-    packages, ids = set(), set()
+    packages, ids, sizes = set(), set(), []
     modules = sorted(path.parent for path in (root / "src/uk").glob("*/build.gradle.kts"))
     if not modules:
         raise ValueError("No Ukrainian modules found")
@@ -55,6 +56,16 @@ def build(root: Path, out: Path, repo: str, signer: str, apksigner: str):
         signers = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([a-fA-F0-9]{64})", verification)
         if [value.lower() for value in signers] != [signer]:
             raise ValueError(f"{package}: APK does not match the pinned signer")
+        mapping = build_dir / "outputs/mapping/release/mapping.txt"
+        if not mapping.is_file() or not mapping.stat().st_size:
+            raise ValueError(f"{package}: missing release R8 mapping")
+        with ZipFile(jar) as archive:
+            if "keiyoushi/source/Generated.class" not in archive.namelist():
+                raise ValueError(f"{package}: JAR is missing the generated source entry point")
+        apk_badging = subprocess.check_output([aapt2, "dump", "badging", str(apk)], text=True)
+        if f"package: name='{package}'" not in apk_badging or "application-icon-" not in apk_badging:
+            raise ValueError(f"{package}: APK application ID or launcher icon missing after shrinking")
+        sizes.append({"package": package, "apkBytes": apk.stat().st_size, "jarBytes": jar.stat().st_size})
         shutil.copyfile(apk, out / "apk" / apk.name)
         shutil.copyfile(jar, out / "jar" / jar.name)
         icon_name = f"{package}.png"
@@ -86,6 +97,7 @@ def build(root: Path, out: Path, repo: str, signer: str, apksigner: str):
     if index_pb2.Index.FromString(gzip.decompress((out / "index.pb").read_bytes())) != catalog:
         raise ValueError("Index round-trip mismatch")
     (out / "index.json").write_text(json_format.MessageToJson(catalog, preserving_proto_field_name=True) + "\n")
+    (out / "sizes.json").write_text(json.dumps(sizes, indent=2) + "\n")
     assets = sorted(path for path in out.rglob("*") if path.is_file())
     (out / "SHA256SUMS").write_text("".join(
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(out).as_posix()}\n" for path in assets
@@ -98,6 +110,7 @@ if __name__ == "__main__":
     parser.add_argument("--repo", required=True)
     parser.add_argument("--signer", required=True)
     parser.add_argument("--apksigner", required=True)
+    parser.add_argument("--aapt2", required=True)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
-    build(Path.cwd(), args.out, args.repo, args.signer, args.apksigner)
+    build(Path.cwd(), args.out, args.repo, args.signer, args.apksigner, args.aapt2)

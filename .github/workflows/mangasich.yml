@@ -64,7 +64,7 @@ jobs:
           "$RUNNER_TEMP/mangasich-python/bin/pip" install --disable-pip-version-check 'protobuf==7.35.1'
           "$RUNNER_TEMP/mangasich-python/bin/python" .github/scripts/make-mangasich-feed.py \
             --repo "$GITHUB_REPOSITORY" --signer "$MANGASICH_SIGNER" \
-            --apksigner "$ANDROID_HOME/build-tools/37.0.0/apksigner" --out "$RUNNER_TEMP/mangasich-feed"
+            --apksigner "$ANDROID_HOME/build-tools/37.0.0/apksigner" --aapt2 "$ANDROID_HOME/build-tools/37.0.0/aapt2" --out "$RUNNER_TEMP/mangasich-feed"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mangasich-feed
