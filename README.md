@@ -1,24 +1,26 @@
-# МанґаСіч
+# MangaSich (МанґаСіч)
 
-Один репозиторій Mihon для читання манґи, манхви й коміксів українською. Кожен сайт лишається окремим розширенням.
+English · [Українська](README.uk.md)
 
-## Додати в Mihon
+One Mihon repository for manga, manhwa, and comics in Ukrainian. Each website is a separate extension, so you can install only the sources you want.
 
-Після першої успішної публікації додай цей URL у налаштуваннях репозиторіїв розширень:
+## Add to Mihon
+
+Once the first feed has been published, add this URL to Mihon’s extension repositories:
 
 ```text
 https://raw.githubusercontent.com/smyhlin/mangasich/repo/index.pb
 ```
 
-Стартові модулі: **ComixTopia, DGManga, Faust, HoneyManga, MANGA/in/UA, Mangarama, UAManga, Zenko**.
+**Initial sources:** ComixTopia, DGManga, Faust, HoneyManga, MANGA/in/UA, Mangarama, UAManga, and Zenko.
 
-**Підпис.** Розширення МанґаСіч мають власний підпис. Якщо вже встановлена збірка того самого пакета з іншого репозиторію, Android не дозволить оновити її поверх. Зроби резервну копію Mihon перед переходом і замінюй лише ті розширення, які хочеш брати звідси.
+**Switching from another repository?** MangaSich signs its own builds. Android will not install an APK over an existing extension with the same package name but a different signing certificate. Back up your Mihon library before switching and replace only the extensions you want from MangaSich.
 
-## Як це працює
+## How it works
 
-- `main`: код. GitHub Actions будує й підписує модулі під `src/uk` та перевіряє, що в індексі немає джерел іншими мовами.
-- `repo`: публічні APK, JAR, іконки та індекс. Гілка оновлюється лише після успішної збірки і перевірки сертифікатів.
-- Сайти не дзеркалюються: Mihon завантажує матеріали напряму з відповідного джерела.
-- Нові сайти додаємо після перевірки каталогу, пошуку та читання. Стартовий набір не претендує на повне покриття.
+- **`main`** contains the source. GitHub Actions builds and signs the modules under `src/uk` and rejects any non-Ukrainian sources in the index.
+- **`repo`** contains the published APKs, JARs, icons, and index. It updates only after a successful build and signature verification.
+- Mihon fetches manga directly from each website. MangaSich does not host chapters or images.
+- New sources are added after their catalog, search, and reader have been checked. The initial set is not meant to cover every Ukrainian site.
 
-Інфраструктура та сім початкових модулів походять із [Keiyoushi extensions-source](https://github.com/keiyoushi/extensions-source/tree/7bb965251fc13f10b1ce362619d6edd1db4da5ef); див. `LICENSE` та `UPSTREAM.md`. МанґаСіч є окремим репозиторієм, не офіційним дзеркалом Keiyoushi.
+The build infrastructure and seven initial modules come from [Keiyoushi extensions-source](https://github.com/keiyoushi/extensions-source/tree/7bb965251fc13f10b1ce362619d6edd1db4da5ef). See [LICENSE](LICENSE) and [upstream notes](UPSTREAM.md). MangaSich is independent and is not an official Keiyoushi mirror.

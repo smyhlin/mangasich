@@ -2,7 +2,7 @@ name: Збірка МанґаСіч
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md', 'UPSTREAM.md']
+    paths-ignore: ['README.md', 'README.uk.md', 'UPSTREAM.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,32 +23,16 @@ jobs:
           java-version: '25'
           distribution: temurin
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - name: Підготувати Android SDK
+      - name: Перевірити встановлений Android SDK
         shell: bash
         run: |
           set -euo pipefail
-          sdk="$RUNNER_TEMP/mangasich-android"
-          downloads="$(mktemp -d)"
-          mkdir -p "$sdk/platforms" "$sdk/build-tools"
-          curl --fail --silent --show-error --location --retry 2 \
-            https://dl.google.com/android/repository/platform-37.0_r02.zip -o "$downloads/platform.zip"
-          curl --fail --silent --show-error --location --retry 2 \
-            https://dl.google.com/android/repository/build-tools_r37_linux.zip -o "$downloads/build-tools.zip"
-          (cd "$downloads"; sha256sum -c <<'SDK_SHA256'
-          840b23e827f96e64aea4c89a1194aac3dc5f6bad37edb231c5c795d890330e8d  platform.zip
-          01af179347cbcd9c208b7f8171f7b21f6dd1d2f85bcd15e88caa51d5d7b86060  build-tools.zip
-          SDK_SHA256
-          )
-          unzip -q "$downloads/platform.zip" -d "$sdk/platforms"
-          unzip -q "$downloads/build-tools.zip" -d "$sdk/build-tools"
-          mv "$sdk/build-tools/android-37.0" "$sdk/build-tools/37.0.0"
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           test -s "$sdk/platforms/android-37.0/android.jar"
+          test -x "$sdk/build-tools/36.0.0/aapt2"
           test -x "$sdk/build-tools/37.0.0/apksigner"
-          {
-            echo "ANDROID_HOME=$sdk"
-            echo "ANDROID_SDK_ROOT=$sdk"
-          } >> "$GITHUB_ENV"
-          rm -rf -- "$downloads"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - name: Зібрати й підписати українські модулі
         shell: bash
         env:
