@@ -30,11 +30,9 @@ abstract class UAManga : KeiSource() {
         return rateLimit(4) { it.host == host && it.encodedPath.startsWith("/api/") }
     }
 
-    override suspend fun getPopularMangaList(page: Int): MangasPage =
-        fetchCatalog(UAMangaFilters.catalogUrl(base, page, sort = "popular"), page)
+    override suspend fun getPopularMangaList(page: Int): MangasPage = fetchCatalog(UAMangaFilters.catalogUrl(base, page, sort = "popular"), page)
 
-    override suspend fun getLatestMangaList(page: Int): MangasPage =
-        fetchCatalog(UAMangaFilters.catalogUrl(base, page, sort = "updated"), page)
+    override suspend fun getLatestMangaList(page: Int): MangasPage = fetchCatalog(UAMangaFilters.catalogUrl(base, page, sort = "updated"), page)
 
     override suspend fun getSearchMangaList(
         page: Int,
