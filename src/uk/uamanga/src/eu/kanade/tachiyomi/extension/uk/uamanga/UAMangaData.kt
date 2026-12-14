@@ -76,11 +76,11 @@ internal object UAMangaData {
             title = item.name,
             thumbnailUrl = item.cover?.let { imageUrl(it, base) },
             description =
-                listOfNotNull(
-                    item.description?.trim()?.ifBlank { null },
-                    item.year?.takeIf { it > 0 }?.let { "Рік: $it" },
-                    alternate.takeIf { it.isNotEmpty() }?.joinToString("\n", prefix = "Альтернативні назви:\n"),
-                ).joinToString("\n\n").ifBlank { null },
+            listOfNotNull(
+                item.description?.trim()?.ifBlank { null },
+                item.year?.takeIf { it > 0 }?.let { "Рік: $it" },
+                alternate.takeIf { it.isNotEmpty() }?.joinToString("\n", prefix = "Альтернативні назви:\n"),
+            ).joinToString("\n\n").ifBlank { null },
             genres = (item.genres + item.tags).map { it.label }.distinct(),
             status = status(item.status),
             initialized = true,
@@ -117,10 +117,10 @@ internal object UAMangaData {
             title = title,
             thumbnailUrl = doc.selectFirst("img.title-cover")?.attr("src")?.let { imageUrl(it, base) },
             description =
-                listOfNotNull(
-                    description.ifBlank { null },
-                    altTitles.takeIf { it.isNotEmpty() }?.joinToString("\n", prefix = "Альтернативні назви:\n"),
-                ).joinToString("\n\n").ifBlank { null },
+            listOfNotNull(
+                description.ifBlank { null },
+                altTitles.takeIf { it.isNotEmpty() }?.joinToString("\n", prefix = "Альтернативні назви:\n"),
+            ).joinToString("\n\n").ifBlank { null },
             genres = doc.select(".tag-row .pill--genre, .tag-row .pill--tag").eachText().distinct(),
             status = status(state),
             initialized = true,
@@ -147,11 +147,11 @@ internal object UAMangaData {
             name = item.name.ifBlank { "Розділ $number" },
             chapterNumber = number.toFloat(),
             dateUpload =
-                try {
-                    item.createdAt?.let { Instant.parse(it).toEpochMilli() } ?: 0
-                } catch (_: DateTimeParseException) {
-                    0
-                },
+            try {
+                item.createdAt?.let { Instant.parse(it).toEpochMilli() } ?: 0
+            } catch (_: DateTimeParseException) {
+                0
+            },
         )
     }
 
