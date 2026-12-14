@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+import ssl
 import subprocess
 from pathlib import Path
 from urllib.parse import quote
@@ -52,10 +53,15 @@ def build(root: Path, out: Path, repo: str, signer: str, apksigner: str, aapt2: 
         jar = single(build_dir / "outputs/jar/release", "*.jar")
         if apk.stem != jar.stem:
             raise ValueError(f"{module}: APK and JAR names differ")
-        verification = subprocess.check_output([apksigner, "verify", "--print-certs", str(apk)], text=True)
-        signers = re.findall(r"Signer #\d+ certificate SHA-256 digest: ([a-fA-F0-9]{64})", verification)
-        if [value.lower() for value in signers] != [signer]:
-            raise ValueError(f"{package}: APK does not match the pinned signer")
+        verification = subprocess.check_output(
+            [apksigner, "verify", "--verbose", "--print-certs-pem", str(apk)], text=True
+        )
+        # Android Build Tools 37 prints labels like "V3.0 Signer", not "Signer #1".
+        # Hash the verified DER certificate rather than parsing the human-readable digest label.
+        certs = re.findall(r"-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----", verification)
+        actual = [hashlib.sha256(ssl.PEM_cert_to_DER_cert(cert)).hexdigest() for cert in certs]
+        if not re.search(r"^Number of signers: 1\s*$", verification, re.MULTILINE) or actual != [signer]:
+            raise ValueError(f"{package}: APK does not match the single pinned signer (found {actual})")
         mapping = build_dir / "outputs/mapping/release/mapping.txt"
         if not mapping.is_file() or not mapping.stat().st_size:
             raise ValueError(f"{package}: missing release R8 mapping")
