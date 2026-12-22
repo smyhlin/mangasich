@@ -1,52 +1,196 @@
 <!doctype html>
-<html lang="uk">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="МанґаСіч — незалежний каталог українських розширень для Mihon.">
-<title>МанґаСіч · Українські джерела для Mihon</title>
-<link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?v=afterword-1">
-<script defer src="./site.js?v=afterword-1"></script>
-<a class="skip" href="#main" data-i="skip">До вмісту</a>
-<header class="wrap"><a class="brand" href="./"><img src="./mark.svg" alt="" width="38" height="38">МанґаСіч</a>
-<nav><a href="#sources" data-i="catalog">Каталог</a><a href="#install" data-i="install">Встановлення</a><a href="https://github.com/smyhlin/mangasich">GitHub</a></nav>
-<button id="lang" type="button" aria-label="Read in English">EN</button></header>
-<main id="main">
-<section class="hero wrap"><div><p class="eyebrow" data-i="kicker">▰ &nbsp; Відкрита читальня / 01</p><h1><span data-i="hero1">Манґа.</span><br><em data-i="hero2">Українською.</em></h1>
-<p class="intro" data-i="intro">Українські джерела для Mihon в одному репозиторії. Обирай свої сайти й читай у звичному застосунку.</p>
-<div class="buttons"><a class="button primary" href="#install" data-i="how">Як додати в Mihon</a><a class="button" href="#sources" data-i="browse">Дивитися джерела</a></div></div>
-<div class="poster" aria-hidden="true"><div><span class="label">УКР</span><span>MIHON</span></div>
-<svg viewBox="0 0 430 271"><defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#9dbdff" opacity=".42"/></pattern></defs><path fill="url(#dots)" d="M8 4h415v260H8z"/><path fill="#ffce43" stroke="#0c2854" stroke-width="4" d="M50 78c74-27 121-13 168 23 47-36 93-50 167-23v120c-74-23-120-11-167 25-47-36-94-48-168-25z"/><path fill="#fff5d9" stroke="#0c2854" stroke-width="4" d="M50 64c74-27 121-13 168 23 47-36 93-50 167-23v120c-74-23-120-11-167 25-47-36-94-48-168-25z"/><path stroke="#0c2854" stroke-width="4" d="M218 87v122"/><path fill="#153b82" d="M71 77c40-11 80-6 125 15v43c-44-20-85-25-125-14zm0 59c19-5 36-6 57-4v26c-21-2-38-1-57 4zm71-2c20 4 35 8 54 17v27c-19-9-34-14-54-18z"/><path fill="#ffce43" stroke="#0c2854" stroke-width="3" d="M242 99c39-19 77-24 121-14v76c-44-10-82-5-121 14z"/><path fill="none" stroke="#0c2854" stroke-width="3" stroke-linecap="round" d="M261 118q39-17 82-11m-82 32q39-17 82-11m-82 32q39-17 82-11"/><path stroke="#ffce43" stroke-width="4" stroke-linecap="round" d="M37 10v28m-14-14h28m346 208v27m-13-13h26"/></svg>
-<div><span data-i="posterStamp">ВИДАННЯ ЧИТАЦЬКОЇ СОТНІ</span><span>001</span></div></div></section>
-<section id="sources" class="band"><div class="wrap section"><div class="section-head"><div><p class="eyebrow" data-i="collection">01 / Колекція</p><h2 data-i="catalog">Каталог</h2></div><p id="feed-state" class="state" role="status" data-i="checking">Перевіряємо індекс…</p></div>
-<label for="search" class="sr" data-i="searchLabel">Пошук джерел</label><input type="search" autocomplete="off" id="search" placeholder="Назва або домен">
-<div id="cards" class="cards"></div><p id="empty" hidden role="status" data-i="empty">Нічого не знайдено. Спробуй іншу назву або домен.</p>
-<noscript>Заплановані джерела: ComixTopia, DGManga, Faust, HoneyManga, MANGA/in/UA, Mangarama, UAManga, Zenko. Щоб перевірити наявність збірки, відкрий GitHub.</noscript></div></section>
-<section id="install" class="wrap section"><p class="eyebrow" data-i="setup">02 / Встановлення</p><h2 data-i="setupTitle">Одне посилання на всі джерела</h2>
-<ol><li data-i="step1">У Mihon відкрий налаштування репозиторіїв розширень.</li><li data-i="step2">Додай URL індексу МанґаСіч.</li><li data-i="step3">Установи лише ті розширення, які тобі потрібні.</li></ol>
-<div class="repo"><label for="index" data-i="indexLabel">Адреса індексу</label><div class="buttons"><input id="index" type="url" readonly value="https://raw.githubusercontent.com/smyhlin/mangasich/repo/index.pb"><button class="button primary" id="copy" type="button" disabled data-i="copy">Копіювати</button><a id="open" class="button" hidden data-i="open">Відкрити в Mihon</a></div><p id="copy-state" role="status"></p></div>
-<details><summary data-i="switch">Переходиш з іншого репозиторію?</summary><p data-i="backup">Зроби резервну копію Mihon. Android не оновлює APK поверх пакета, підписаного іншим ключем.</p></details></section>
-<section class="comic-band" aria-labelledby="comic-title">
-  <div class="wrap section comic-layout">
-    <div class="comic-intro">
-      <p class="eyebrow" data-i="comicKicker">03 / Післямова</p>
-      <h2 id="comic-title" data-i="comicTitle">Ще розділ і спати</h2>
-      <p data-i="comicIntro">Три короткі сценки про манґу, манхву й обіцянку, якої ще ніхто не дотримав.</p>
-      <details class="secret"><summary data-i="secretTitle">Том №0</summary>
-        <p data-i="secretBody">Пасхалка! Борщ-баф: +10 до витривалості. Від понеділка не захищає.</p>
-      </details>
-    </div>
-    <div class="comic-panel" id="comic-panel" data-panel="1">
-      <div class="comic-caption"><span data-i="comicLabel">Читацька сотня</span><span id="comic-count">01 / 03</span></div>
-      <div class="dialogue" aria-live="polite" aria-atomic="true">
-        <p id="comic-setup" class="bubble">Ще один розділ. І спати.</p>
-        <p id="comic-punch" class="bubble reply">Ти це казав на початку арки.</p>
+<html lang="uk" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <meta name="theme-color" content="#fffdf6">
+  <meta name="description" content="МанґаСіч — українські джерела манґи, манхви й коміксів для Mihon на Android. Обирай розширення та додавай репозиторій.">
+  <meta property="og:title" content="МанґаСіч · Манґа українською в Mihon">
+  <meta property="og:description" content="Каталог українських джерел і встановлення репозиторію для Mihon на Android.">
+  <meta property="og:image" content="https://smyhlin.github.io/mangasich/art/share.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title data-en="MangaSich · Ukrainian sources for Mihon">МанґаСіч · Українські джерела для Mihon</title>
+  <link rel="icon" href="./mark.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="./fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./site.css?v=ink-1">
+  <script type="module" src="./site.js?v=ink-1"></script>
+</head>
+<body>
+  <header class="nav nav--centre">
+    <div class="wrap nav__bar">
+      <a href="#main" class="skip" data-en="Skip to content">До вмісту</a>
+      <a class="brand" href="#main"><img src="./mark.svg?v=2" width="46" height="46" alt=""><span data-en="MangaSich">МанґаСіч</span></a>
+      <nav class="nav__links" id="menu">
+        <a class="nav__link" href="#sources" data-en="Sources">Каталог</a>
+        <a class="nav__link" href="#install" data-en="Installation">Встановлення</a>
+        <a class="nav__link" href="#comic" data-en="Comic">Мінікомікс</a>
+      </nav>
+      <div class="nav__actions">
+        <button type="button" id="theme" class="tool" aria-pressed="false">
+          <span class="sr" data-en="Night mode">Нічний режим</span>
+          <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13a9 9 0 1 1-9.9-9.8A7 7 0 0 0 20.8 13Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button type="button" id="lang" class="tool" aria-label="Read in English" lang="en">EN</button>
+        <a class="github tool" href="https://github.com/smyhlin/mangasich" aria-label="GitHub">
+          <img src="./art/github.svg" width="21" height="21" alt=""><span>GitHub</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <button type="button" class="tool nav__toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">
+          <span class="sr" data-en="Menu">Меню</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+        </button>
       </div>
-      <div class="comic-actions"><span data-i="comicDirection">Як у манзі: справа наліво.</span><button type="button" class="button" id="comic-next" aria-controls="comic-panel" hidden>← Далі</button></div>
     </div>
-  </div>
-</section>
-</main>
-<footer class="band"><div class="wrap footer"><b>МанґаСіч</b><p data-i="independent">Незалежний проєкт. Ми не хостимо манґу й не представляємо Mihon або Keiyoushi.</p><a href="https://github.com/smyhlin/mangasich/issues" data-i="issues">Повідомити про проблему</a></div></footer>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero hero--photo" data-calm="left" data-box="none" aria-labelledby="headline">
+      <picture class="cover">
+        <source id="night-cover" media="(prefers-color-scheme: dark)" srcset="./art/night-small.webp 864w, ./art/night.webp 1536w" sizes="(max-width: 950px) 100vw, 57vw">
+        <img class="hero__bg" src="./art/day.webp" srcset="./art/day-small.webp 864w, ./art/day.webp 1536w" sizes="(max-width: 950px) 100vw, 57vw" width="1536" height="1344" fetchpriority="high" alt="" data-source="illustration" data-subject="MangaSich">
+      </picture>
+      <div class="wrap">
+        <div class="hero-text">
+          <div class="hero__text">
+            <p class="imprint"><span class="flag" aria-hidden="true"></span><span data-en="Mihon extension repository">Репозиторій розширень для Mihon</span></p>
+            <h1 id="headline"><span data-en="Manga">Манґа</span> <span data-en="in Ukrainian">українською</span></h1>
+            <p class="hero__lead" data-en="Read manga, manhwa and comics in Ukrainian on Android. Add MangaSich to Mihon and choose your sources.">Читай манґу, манхву й комікси на Android. Додай МанґаСіч у Mihon і вибери джерела.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#install">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+                <span data-en="Add to Mihon">Додати в Mihon</span>
+              </a>
+              <a class="btn btn--secondary" href="#sources">
+                <span data-en="Browse sources">До каталогу</span><span id="count">08</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="catalog-title"><span class="chapter" aria-hidden="true">01</span><span data-en="Source catalog">Каталог джерел</span></h2>
+          <div class="feed">
+            <span id="feed-state" role="status" data-state="checking">Перевіряємо індекс…</span>
+            <button type="button" class="link" id="retry" data-en="Try again" hidden>Спробувати ще</button>
+          </div>
+        </div>
+        <div class="ui app">
+          <div class="search-bar">
+            <label for="search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+              <span class="sr" data-en="Search sources">Пошук джерел</span>
+            </label>
+            <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Назва або домен">
+            <button class="tool" type="button" id="clear-search" hidden>
+              <span class="sr" data-en="Clear search">Очистити пошук</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+            </button>
+          </div>
+          <div id="cards"></div>
+          <template id="source-template">
+            <a class="source card" target="_blank" rel="noopener noreferrer">
+              <span class="source-icon" aria-hidden="true"><span></span><img alt="" width="56" height="56" loading="lazy"></span>
+              <span class="version"></span>
+              <h3></h3><span class="domain"></span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </a>
+          </template>
+          <div id="empty" role="status" hidden>
+            <p></p><a href="#secret" id="secret-link" class="link" data-en="Open Volume No. 0" hidden>Відкрити том №0</a>
+          </div>
+          <noscript>ComixTopia, DGManga, Faust, HoneyManga, MANGA/in/UA, Mangarama, UAManga, Zenko. <a href="https://github.com/smyhlin/mangasich/tree/repo">Перевірити опубліковані розширення на GitHub</a></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section ground-inverse" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="install-copy">
+          <h2 id="install-title"><span class="chapter" aria-hidden="true">02</span><span data-en="Installation">Встановлення</span></h2>
+          <ol class="steps">
+            <li><a class="link" href="https://mihon.app/download/" data-en="Install Mihon">Встанови Mihon</a> <span data-en="on your Android phone.">на свій Android-смартфон.</span></li>
+            <li data-en="Tap “Open in Mihon” and confirm with “Add”.">Натисни «Відкрити в Mihon» і підтвердь дію кнопкою «Додати».</li>
+            <li data-en="Go to Browse → Extensions, refresh the list and install the sources you want.">Відкрий «Огляд» → «Розширення», онови список і встанови потрібні джерела.</li>
+          </ol>
+          <div class="repo">
+            <label for="index" data-en="Repository URL">Адреса репозиторію</label>
+            <input id="index" type="url" readonly value="https://raw.githubusercontent.com/smyhlin/mangasich/repo/index.pb">
+            <div class="btn-row">
+              <a class="btn btn--primary" id="open" hidden>
+                <span data-en="Open in Mihon">Відкрити в Mihon</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+              </a>
+              <button class="btn btn--secondary" type="button" id="copy" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+                <span data-en="Copy URL">Копіювати адресу</span>
+              </button>
+              <a class="unverified link" href="#sources" data-en="Check feed status">Перевірити стан індексу</a>
+            </div>
+            <p id="copy-state" role="status"></p>
+          </div>
+          <details>
+            <summary data-en="How do I add it manually?">Як додати вручну?</summary>
+            <p data-en="Copy the URL above. In Mihon, go to Browse → Extensions → ⋮ → Extension stores → +. Paste the URL and tap “Add”.">Скопіюй адресу вище. У Mihon відкрий «Огляд» → «Розширення» → ⋮ → Extension stores → +. Встав адресу й натисни «Додати».</p>
+          </details>
+          <details>
+            <summary data-en="Switching from another repository?">Переходиш з іншого репозиторію?</summary>
+            <p data-en="Back up your Mihon library first. Android cannot update an extension with a different signature. Remove the old version before installing the one from MangaSich.">Спершу зроби резервну копію бібліотеки Mihon. Android не оновлює розширення з іншим підписом. Перед встановленням версії МанґаСіч видали попередню версію цього розширення.</p>
+          </details>
+        </div>
+        <div class="ticket">
+          <p data-en="Scan with your phone’s camera">Відскануй код камерою телефона</p>
+          <img class="mascot" src="./art/mascot.webp" width="576" height="476" alt="" loading="lazy">
+          <img id="qr" src="./art/install.png" width="410" height="410" alt="QR-код сторінки встановлення" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer closing" id="comic" aria-labelledby="comic-title">
+    <div class="wrap">
+      <div class="closing__cta">
+        <div class="section-head">
+          <h2 id="comic-title"><span class="chapter" aria-hidden="true">03</span><span data-en="One more chapter">Ще розділ і спати</span></h2>
+          <div class="comic-controls">
+            <button type="button" class="btn btn--primary" id="comic-next" aria-controls="comic-panel" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Далі</span>
+            </button>
+            <span id="comic-count">01 / 03</span>
+            <button type="button" class="tool" id="comic-prev" aria-controls="comic-panel" hidden>
+              <span class="sr" data-en="Previous panel">Попередній кадр</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="comic-panel" class="frame" aria-live="polite" aria-atomic="true">
+          <img id="scene" src="./art/bed.webp" srcset="./art/bed-small.webp 736w, ./art/bed.webp 1568w" sizes="89vw" alt="" width="1568" height="694" loading="lazy" data-source="illustration" data-subject="MangaSich comic">
+          <p class="bubble" id="comic-setup">Ще один розділ. І спати.</p>
+          <p class="bubble" id="comic-punch">Ти це казала ще на початку арки.</p>
+        </div>
+        <div class="afterword">
+          <details id="secret">
+            <summary data-en="Volume No. 0">Том №0</summary>
+            <p data-en="Secret unlocked! Borshch buff: +10 stamina. Does not protect against Mondays.">Пасхалка! Борщ-баф: +10 до витривалості. Від понеділка не захищає.</p>
+          </details>
+          <span data-en="Read right to left, like manga.">Читай справа наліво, як у манзі.</span>
+        </div>
+      </div>
+      <div class="closing__links">
+        <a class="brand" href="#main"><img src="./mark.svg?v=2" width="40" height="40" alt="" loading="lazy"><span data-en="MangaSich">МанґаСіч</span></a>
+        <p data-en="An independent project. We do not host manga or represent Mihon or Keiyoushi.">Незалежний проєкт. Ми не зберігаємо манґу й не представляємо Mihon або Keiyoushi.</p>
+        <a class="link" href="https://github.com/smyhlin/mangasich/issues" data-en="Report a problem">Повідомити про проблему</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
