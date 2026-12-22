@@ -98,17 +98,32 @@ language.addEventListener('click', () => {
   translateCatalog();
 });
 
+function toggleTheme() {
+  setTheme(page.dataset.theme !== 'dark');
+}
+
+function turnPage() {
+  const cover = document.querySelector('.hero__bg');
+  // Firefox can reject decode() while <picture> switches to a cached source.
+  return new Promise(resolve => {
+    function finish() {
+      cover.removeEventListener('load', finish);
+      cover.removeEventListener('error', finish);
+      resolve();
+    }
+    cover.addEventListener('load', finish);
+    cover.addEventListener('error', finish);
+    toggleTheme();
+  });
+}
+
 systemTheme.addEventListener('change', event => setTheme(event.matches));
 find('theme').addEventListener('click', () => {
-  const dark = page.dataset.theme !== 'dark';
   if (reducedMotion.matches || !document.startViewTransition) {
-    setTheme(dark);
+    toggleTheme();
     return;
   }
-  document.startViewTransition(async () => {
-    setTheme(dark);
-    await document.querySelector('.hero__bg').decode();
-  });
+  document.startViewTransition(turnPage);
 });
 
 menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
