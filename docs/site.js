@@ -93,7 +93,10 @@ function markSection() {
 
 markSection();
 window.addEventListener('scroll', markSection);
-window.addEventListener('resize', markSection);
+window.addEventListener('resize', () => {
+  document.activeViewTransition?.skipTransition();
+  markSection();
+});
 
 function syncLanguage() {
   const locale = urlLanguage();
@@ -141,7 +144,14 @@ find('theme').addEventListener('click', () => {
     toggleTheme();
     return;
   }
-  document.startViewTransition(turnPage);
+  const { innerWidth, innerHeight } = window;
+  const turn = document.startViewTransition(turnPage);
+  turn.ready.catch(error => {
+    // A resize can invalidate the old snapshot before the resize event fires.
+    const resized = innerWidth !== window.innerWidth || innerHeight !== window.innerHeight;
+    if (error.name !== 'AbortError' && !(resized && error.name === 'InvalidStateError')) throw error;
+    console.debug('Theme changed without a page turn:', error);
+  });
 });
 
 menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
