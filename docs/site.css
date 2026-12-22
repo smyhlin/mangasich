@@ -104,6 +104,7 @@ h1 > span:last-child::after { content: ''; position: absolute; bottom: -.39em; l
 :lang(en) h1 > span:last-child { font-size: .492em; }
 .hero__lead { max-width: 43ch; font-size: clamp(1.05rem, 1.43vw, 1.4rem); line-height: 1.5; letter-spacing: -.018em; text-wrap: balance; }
 .hero .btn-row { margin-top: clamp(24px, 4svh, 44px); }
+.hero .btn--secondary { transition-property: transform; }
 #count { align-self: center; color: var(--blue); font-variant-numeric: tabular-nums; font-size: .78em; }
 
 .section, .closing { min-height: 100svh; padding-block: calc(var(--nav) + var(--space)) var(--space); }
@@ -340,16 +341,69 @@ h1 > span:last-child:has(.ink-run)::after { transform-origin: left; animation: u
 }
 @media (orientation: portrait), (max-width: 639px) {
   .hero { display: flex; flex-direction: column; min-height: 100svh; padding-top: var(--nav); }
-  .cover { width: 100%; position: relative; height: clamp(272px, 44svh, 76vw); border-bottom: 2px solid var(--black); }
-  .hero__bg { object-position: 43% 33%; }
-  .hero .wrap { display: grid; flex: 1; }
-  .hero-text { min-height: 0; padding-block: 24px 32px; }
-  .hero__text { width: 100%; }
-  h1 { font-size: min(22vw, 14svh); }
-  .hero__lead { max-width: 53ch; font-size: 1.125rem; }
-  .hero .btn-row { gap: 28px; margin-top: 28px; }
-  .hero .btn { font-size: 1.0625rem; gap: 10px; }
-  .hero::before { height: 25%; right: 0; left: auto; mask-image: radial-gradient(ellipse at 100% 100%, black, transparent 70%); }
+  .cover {
+    --frame: clamp(42vw, 100svh - var(--nav) - max(51vw, 256px), 70vw);
+    width: 100%; position: relative; height: var(--frame);
+  }
+  .hero__bg { margin-left: auto; width: min(100%, 1.42 * var(--frame)); object-position: left 9%; }
+  .cover::after {
+    content: ''; position: absolute; inset: 0 auto 0 0;
+    width: clamp(0px, 124% - 1.79 * var(--frame), .8 * var(--frame));
+    background: url('./art/podil.svg') left bottom/100% auto no-repeat;
+    mask-image: linear-gradient(110deg, black 64%, transparent 94%);
+  }
+  .hero .wrap { position: relative; display: grid; flex: 1; }
+  .hero .wrap::before {
+    content: ''; position: absolute; top: 0; left: calc(50% - 50vw); z-index: -1;
+    width: 100vw; height: 4vw; background: var(--bg); border-top: 3px solid var(--ink);
+    transform: skewY(-2deg); transform-origin: left top;
+  }
+  .hero::before {
+    z-index: 0; width: 65vw; height: 40vw; inset: auto 0 0 auto; opacity: .34;
+    mask-image: radial-gradient(ellipse at 76% 77%, black, transparent 68%);
+  }
+  .hero-text { display: grid; min-height: 0; padding-block: clamp(17px, 3vw, 45px) clamp(22px, 4vw, 64px); }
+  .hero__text { width: 100%; display: grid; grid-template-columns: 57fr 43fr; grid-template-rows: 1fr auto; }
+  .imprint {
+    position: absolute; left: 0; top: 0; padding: .54em 1.4em; gap: .68em;
+    font-size: clamp(.69rem, 1.7vw, 1.2rem); line-height: 1.2;
+    transform: translateY(calc(-50% - .7vw)) rotate(-2deg);
+    color: var(--bg); background: var(--ink); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+  }
+  .flag { width: 1.6em; height: 1.05em; }
+  h1 { align-self: center; font-size: 17.1vw; margin: 0 0 .24em; }
+  h1 > span:first-child::before { left: 101%; top: 0; width: .27em; height: .3em; }
+  .hero-dialog { display: flex; flex-direction: column; align-items: center; justify-content: end; }
+  .hero-dialog::after {
+    content: ''; flex: 1; width: 100%; min-height: 14vw; max-height: 26vw;
+    background: url('./art/mur.svg') center bottom/contain no-repeat;
+    position: relative; z-index: 1; transform: translateY(11%); pointer-events: none;
+  }
+  .hero__lead {
+    position: relative; max-width: 16em; margin-inline: auto; padding: .93em 1.1em;
+    color: var(--black); background: var(--paper); border: 2px solid var(--black); box-shadow: 3px 3px var(--black);
+    border-radius: 48% 48% 43% 44% / 56% 48% 50% 45%; text-align: center;
+    font-size: clamp(.875rem, 2.1vw, 1.65rem); font-weight: 650; line-height: 1.3;
+  }
+  .hero__lead::before, .hero__lead::after {
+    content: ''; position: absolute; top: 100%; left: 43%; width: 1.7em; height: 1.25em;
+    background: var(--black); transform: translateY(-18%); clip-path: polygon(0 0, 100% 0, 78% 100%);
+  }
+  .hero__lead::after { background: var(--paper); clip-path: polygon(13% 0, 90% 0, 72% 75%); }
+  .hero .btn-row {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 0;
+    background: var(--black); color: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px var(--ink);
+  }
+  .hero .btn { min-height: clamp(48px, 7.3vw, 85px); font-size: clamp(.86rem, 2.22vw, 1.65rem); gap: .48em; border-radius: 0; }
+  .hero .btn:focus-visible { outline-offset: -6px; outline-color: #6fa5ff; }
+  .hero .icon { height: 1.26em; width: 1.26em; }
+  .hero .btn--primary {
+    box-shadow: none; border: none; clip-path: polygon(0 0, 100% 0, calc(100% - 1em) 100%, 0 100%);
+    padding: .58em .92em .58em .32em;
+  }
+  .hero .btn--secondary { padding-right: .5em; }
+  .hero .btn--secondary:hover { color: var(--yellow); }
+  #count { color: var(--yellow); }
   .closing .wrap { justify-content: flex-start; }
   .closing__links { margin-top: auto; }
   #comic-panel { padding: 88px 0; height: auto; background: #efede4; }
@@ -365,17 +419,9 @@ h1 > span:last-child:has(.ink-run)::after { transform-origin: left; animation: u
   .brand img { width: 36px; height: 36px; }
   .nav__actions .tool { min-width: 40px; }
   .github img { width: 19px; height: 19px; }
-  .cover { height: clamp(212px, 39svh, 83vw); }
-  .hero__bg { object-position: 30% 18%; }
-  .imprint { font-size: clamp(.7rem, 3.2vw, .875rem); gap: 9px; }
-  .flag { width: 21px; height: 14px; }
-  h1 { font-size: min(28vw, 14svh); margin: .1em 0 .36em; }
-  .hero__lead { font-size: 1rem; line-height: 1.45; max-width: 42ch; }
-  .hero .btn-row, #install .btn-row { gap: 12px; margin-top: 22px; justify-content: space-between; }
-  .hero .btn, #install .btn { gap: 6px; font-size: .95rem; min-height: 48px; }
-  .hero .btn--primary, #install .btn--primary { padding: 11px 14px; }
-  .hero .icon, #install .icon { width: 18px; }
-  .hero .btn--secondary { gap: 4px; }
+  #install .btn { gap: 6px; font-size: .95rem; min-height: 48px; width: 100%; }
+  #install .btn--primary { padding: 11px 14px; }
+  #install .icon { width: 18px; }
   h2 { font-size: clamp(1.9rem, 8.15vw, 3rem); gap: .35em; }
   .chapter { font-size: .49em; }
   .section-head { align-items: flex-start; flex-direction: column; gap: 12px; }
@@ -393,8 +439,7 @@ h1 > span:last-child:has(.ink-run)::after { transform-origin: left; animation: u
   .source .icon { grid-area: 1 / 4 / 3; width: 17px; margin: 0; }
   .steps { gap: 16px; }
   .steps li { padding-left: 40px; }
-  #install .btn-row { flex-direction: column; gap: 8px; }
-  #install .btn { width: 100%; }
+  #install .btn-row { flex-direction: column; gap: 8px; margin-top: 22px; }
   #index { font-size: 1rem; padding: 11px; }
   .steps li { overflow-wrap: anywhere; }
   #copy-state { text-align: center; }
@@ -409,12 +454,25 @@ h1 > span:last-child:has(.ink-run)::after { transform-origin: left; animation: u
   .closing__links { align-items: flex-start; flex-direction: column; gap: 16px; }
   .closing__links p { order: 0; }
 }
+@media (max-width: 639px) and (max-aspect-ratio: 2/3), (max-width: 419px) and (max-aspect-ratio: 3/4) {
+  .cover { --frame: min(39svh, 86vw); }
+  .hero-text { padding-block: 23px clamp(21px, 3.3svh, 38px); }
+  .hero__text { grid-template-columns: 1fr; grid-template-rows: 1fr auto auto; }
+  .imprint { left: 50%; transform: translate(-50%, calc(-50% - 1.7vw)) rotate(-2deg); white-space: nowrap; font-size: clamp(.68rem, 2.8vw, .9rem); }
+  h1 { font-size: min(27vw, 12.7svh); margin: 0 auto .33em; }
+  h1 > span { margin-inline: auto; }
+  h1 > span:first-child::before { left: 103%; top: 5%; width: .36em; height: .38em; }
+  .hero-dialog { flex-direction: row; align-items: end; }
+  .hero-dialog::after { aspect-ratio: 784 / 624; max-height: none; }
+  .hero__lead { width: 62%; max-width: none; margin: 0 0 .64em; padding: .78em 1em; font-size: clamp(.8125rem, 3.65vw, 1.1rem); }
+  .hero__lead::before, .hero__lead::after { top: 50%; left: 100%; transform: translate(-35%, -50%) rotate(-90deg); }
+  .hero .btn { font-size: clamp(.84rem, 3.55vw, 1.03rem); gap: .28em; min-height: clamp(47px, 6svh, 58px); }
+}
 @media (max-width: 379px) {
   :root { --gutter: 16px; }
   .nav__actions .tool { min-width: 36px; }
   .brand { font-size: 1.08rem; }
-  .hero .btn { font-size: .875rem; gap: 4px; }
-  .hero .btn--primary { padding-inline: 10px; }
+  .hero .btn { font-size: .83rem; }
   #count { display: none; }
   .source { column-gap: 7px; padding-inline: 9px; }
   .afterword > span { max-width: 22ch; text-align: right; }
@@ -430,9 +488,8 @@ h1 > span:last-child:has(.ink-run)::after { transform-origin: left; animation: u
   .hero .btn--primary { padding: 8px 10px; }
   #count { display: none; }
 }
-@media (max-width: 480px) and (max-height: 750px) {
-  .cover { height: min(32svh, 69vw); }
-  .hero-text { padding-block: 16px 20px; }
-  .hero .btn-row { margin-top: 15px; }
-  h1 { font-size: min(26vw, 13svh); }
+@media (max-width: 419px) and (max-height: 750px) and (max-aspect-ratio: 3/4) {
+  .cover { --frame: min(33svh, 69vw); }
+  .hero-text { padding-block: 18px 19px; }
+  h1 { font-size: min(26vw, 12svh); }
 }
