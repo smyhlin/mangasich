@@ -1,4 +1,5 @@
-import { initCatalog } from './catalog.js?v=ink-1';
+import { initCatalog } from './catalog.js?v=ink-2';
+import { finishPrinting, printTranslation } from './lettering.js?v=ink-1';
 
 const page = document.documentElement;
 const find = id => document.getElementById(id);
@@ -13,29 +14,29 @@ const translations = Array.from(document.querySelectorAll('[data-en]'), node => 
 const panels = [
   {
     image: 'bed',
-    uk: ['Ще один розділ. І спати.', 'Ти це казала ще на початку арки.'],
-    en: ['One more chapter. Then bed.', 'You said that at the start of the arc.'],
+    uk: ['Ще один розділ. І спати.', 'Ти це казала ще на початку арки.', 'Сонна читачка з манґою в ліжку й чорний кіт поруч.'],
+    en: ['One more chapter. Then bed.', 'You said that at the start of the arc.', 'A sleepy reader in bed with her manga and a black cat.'],
   },
   {
     image: 'tram',
-    uk: ['Далеко ще до наступного кадру?', 'Це манхва. Ще дві зупинки вниз.'],
-    en: ['How far to the next panel?', 'It’s manhwa. Two more stops down.'],
+    uk: ['Далеко ще до наступного кадру?', 'Це манхва. Ще дві зупинки вниз.', 'Дівчина й кіт читають із телефона в трамваї.'],
+    en: ['How far to the next panel?', 'It’s manhwa. Two more stops down.', 'The reader and her cat share a phone on the tram.'],
   },
   {
     image: 'quest',
-    uk: ['Я в іншому світі! Яке моє перше завдання?', 'Знайди, де тут перемкнути мову на українську.'],
-    en: ['I woke up in another world! What’s my first quest?', 'Find the Ukrainian language setting.'],
+    uk: ['Я в іншому світі! Яке моє перше завдання?', 'Знайди, де тут перемкнути мову на українську.', 'Біля замку читачку зустрічає кіт у капелюсі чарівника.'],
+    en: ['I woke up in another world! What’s my first quest?', 'Find the Ukrainian language setting.', 'Near a castle, the reader meets her cat in a wizard’s hat.'],
   },
 ];
 let panel = 0;
 
+const scene = find('scene');
+
 function showPanel() {
-  const { image, [page.lang]: [setup, punch] } = panels[panel];
+  const [setup, punch, description] = panels[panel][page.lang];
   const last = panel === panels.length - 1;
   const labels = page.lang === 'uk' ? ['Далі', 'Спочатку'] : ['Next', 'Restart'];
-  const scene = find('scene');
-  scene.srcset = `./art/${image}-small.webp 736w, ./art/${image}.webp 1568w`;
-  scene.src = `./art/${image}.webp`;
+  scene.alt = description;
   find('comic-setup').textContent = setup;
   find('comic-punch').textContent = punch;
   find('comic-count').textContent = [panel + 1, panels.length].map(n => String(n).padStart(2, '0')).join(' / ');
@@ -49,7 +50,7 @@ function setLanguage(locale) {
   language.textContent = english ? 'УКР' : 'EN';
   language.lang = english ? 'uk' : 'en';
   language.setAttribute('aria-label', english ? 'Читати українською' : 'Read in English');
-  find('search').placeholder = english ? 'Source name or domain' : 'Назва або домен';
+  find('search').placeholder = english ? 'Source name or domain…' : 'Назва або домен…';
   find('copy-state').textContent = '';
   find('qr').src = english ? './art/install-en.png' : './art/install.png';
   find('qr').alt = english ? 'Installation page QR code' : 'QR-код сторінки встановлення';
@@ -57,6 +58,7 @@ function setLanguage(locale) {
 }
 
 function setTheme(dark) {
+  finishPrinting();
   page.dataset.theme = dark ? 'dark' : 'light';
   find('theme').setAttribute('aria-pressed', String(dark));
   find('night-cover').media = dark ? 'all' : 'not all';
@@ -64,14 +66,19 @@ function setTheme(dark) {
 }
 
 function setMenu(open) {
+  finishPrinting();
   menuToggle.setAttribute('aria-expanded', String(open));
   find('main').inert = open;
   find('comic').inert = open;
   if (open) find('menu').querySelector('a').focus();
 }
 
+function urlLanguage() {
+  return new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'uk';
+}
+
 setTheme(systemTheme.matches);
-setLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'uk');
+setLanguage(urlLanguage());
 const translateCatalog = initCatalog();
 
 const links = [...find('menu').querySelectorAll('a')];
@@ -88,15 +95,26 @@ markSection();
 window.addEventListener('scroll', markSection);
 window.addEventListener('resize', markSection);
 
+function syncLanguage() {
+  const locale = urlLanguage();
+  if (locale === page.lang) return;
+  const update = () => {
+    setLanguage(locale);
+    translateCatalog();
+  };
+  if (reducedMotion.matches) update();
+  else printTranslation(update);
+}
+
 language.addEventListener('click', () => {
   const url = new URL(location.href);
-  const english = page.lang !== 'en';
-  if (english) url.searchParams.set('lang', 'en');
+  if (page.lang === 'uk') url.searchParams.set('lang', 'en');
   else url.searchParams.delete('lang');
   history.replaceState(null, '', url);
-  setLanguage(english ? 'en' : 'uk');
-  translateCatalog();
+  syncLanguage();
 });
+window.addEventListener('popstate', syncLanguage);
+reducedMotion.addEventListener('change', finishPrinting);
 
 function toggleTheme() {
   setTheme(page.dataset.theme !== 'dark');
@@ -151,11 +169,30 @@ find('copy').addEventListener('click', async () => {
   }
 });
 
+let requestedPanel = panel;
+function displayRequestedPanel() {
+  if (panel === requestedPanel) return;
+  panel = requestedPanel;
+  showPanel();
+}
+
+scene.addEventListener('load', displayRequestedPanel);
+scene.addEventListener('error', displayRequestedPanel);
 for (const [id, direction] of [['comic-next', 1], ['comic-prev', -1]]) {
   find(id).hidden = false;
   find(id).addEventListener('click', () => {
-    panel = (panel + direction + panels.length) % panels.length;
-    showPanel();
+    requestedPanel = (requestedPanel + direction + panels.length) % panels.length;
+    const { image } = panels[requestedPanel];
+    scene.srcset = `./art/${image}-small.webp 736w, ./art/${image}.webp 1568w`;
+    scene.src = `./art/${image}.webp`;
   });
 }
-find('secret-link').addEventListener('click', () => { find('secret').open = true; });
+
+function openSecret() {
+  find('secret').open = true;
+}
+find('secret-link').addEventListener('click', openSecret);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#secret') openSecret();
+});
+if (location.hash === '#secret') openSecret();

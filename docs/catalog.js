@@ -9,6 +9,10 @@ const knownSources = [
   ['Zenko', 'zenko.online'],
 ].map(([name, domain]) => ({ name, home: new URL(`https://${domain}`) }));
 
+function searchKey(value) {
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
 function httpsUrl(value) {
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.username || url.password) throw Error('Unsafe URL');
@@ -76,17 +80,20 @@ export function initCatalog() {
     } else {
       img.remove();
     }
-    card.dataset.search = `${name} ${home.hostname}`.toLowerCase();
+    // A space cannot occur in a search key, so matches stay within one field.
+    card.dataset.search = `${searchKey(name)} ${searchKey(home.hostname)}`;
     return card;
   }
 
   function update() {
     const en = document.documentElement.lang === 'en';
     const query = search.value.trim().toLowerCase();
+    const url = query.match(/^https?:\/\/([^/?#]+)/);
+    const key = searchKey(url ? url[1] : query);
     const total = cards.childElementCount;
     let matches = 0;
     for (const card of cards.children) {
-      card.hidden = !card.dataset.search.includes(query);
+      card.hidden = query !== '' && (!key || !card.dataset.search.includes(key));
       if (!card.hidden) matches++;
     }
     clear.hidden = !search.value;
